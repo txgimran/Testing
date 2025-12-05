@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰 Earn & Withdraw</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .user-id {
+            color: #7f8c8d;
+            font-size: 14px;
+            background: #f8f9fa;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 25px;
+        }
+
+        .balance-label {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .balance-amount {
+            font-size: 52px;
+            font-weight: 800;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-telegram {
+            background: #0088cc;
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .referral-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px dashed #dee2e6;
+        }
+
+        .referral-title {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .referral-link-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid #e9ecef;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #495057;
+            text-align: center;
+        }
+
+        .copy-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #5a6268;
+        }
+
+        .telegram-btn {
+            background: #0088cc;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .telegram-btn:hover {
+            background: #0077b5;
+            transform: translateY(-2px);
+        }
+
+        .security-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 12px;
+            text-align: center;
+            border: 1px solid #c3e6cb;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            z-index: 1001;
+            animation: slideInRight 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .telegram-icon {
+            font-size: 24px;
+        }
+
+        .referral-note {
+            background: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 12px;
+            text-align: center;
+            border: 1px solid #ffeaa7;
+        }
+
+        /* Admin Panel Styles */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .admin-table th {
+            background: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        .admin-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge.danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .tab-container {
+            display: flex;
+            border-bottom: 2px solid #e9ecef;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            border-bottom: 2px solid #667eea;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .tab:hover:not(.active) {
+            background: #f8f9fa;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .admin-action-btn {
+            padding: 5px 10px;
+            margin: 2px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* Referral Message */
+        .ref-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            font-weight: bold;
+            z-index: 2000;
+            text-align: center;
+            min-width: 300px;
+            max-width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: fadeInOut 5s ease forwards;
+        }
+
+        .ref-message.success {
+            background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+        }
+
+        .ref-message.failed {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            10% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            90% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .balance-amount {
+                font-size: 42px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+            
+            .stat-value {
+                font-size: 18px;
+            }
+            
+            .ref-message {
+                min-width: 250px;
+                padding: 20px;
+            }
+            
+            .admin-table {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p style="color: white; margin-top: 20px;">Loading...</p>
+        </div>
+        
+        <div id="app"></div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div class="modal" id="withdrawModal">
+        <div class="modal-content">
+            <h3>💸 Withdraw Money</h3>
+            <div class="input-group">
+                <input type="number" id="withdrawAmount" placeholder="Enter amount (₹)" min="0">
+                <input type="text" id="upiId" placeholder="Your UPI ID (name@upi)">
+                <button class="btn btn-primary" onclick="processWithdraw()">Submit Request</button>
+                <button class="btn btn-secondary" onclick="closeModal('withdrawModal')" style="margin-top: 10px;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =============== CONFIGURATION ===============
+        const STORAGE_KEY = 'ref_earn_multi_bot';
+        const DEFAULT_ADMIN_PASS = 'admin123';
+        
+        // =============== URL PARSING ===============
+        function getUrlParams() {
+            const params = {};
+            const query = window.location.search.substring(1);
+            const pairs = query.split('&');
+            
+            pairs.forEach(pair => {
+                const [key, value] = pair.split('=');
+                if (key && value) {
+                    params[key] = decodeURIComponent(value);
+                }
+            });
+            
+            return params;
+        }
+        
+        // =============== SYSTEM CONFIG ===============
+        function getBotConfig() {
+            const params = getUrlParams();
+            
+            // API 1: Direct user dashboard (NO REFERRAL)
+            if (params.api === 'user' && params.uid && params.token) {
+                return {
+                    mode: 'user',
+                    uid: params.uid,
+                    token: params.token,
+                    botToken: params.token,
+                    adminid: params.adminid || params.uid
+                };
+            }
+            
+            // API 2: User with referral (for GET requests from bot)
+            if (params.api === 'addref' && params.uid && params.token && params.ref) {
+                return {
+                    mode: 'addref',
+                    uid: params.uid,
+                    token: params.token,
+                    botToken: params.token,
+                    ref: params.ref,
+                    adminid: params.adminid || params.ref
+                };
+            }
+            
+            // API 3: Admin panel
+            if (params.api === 'admin' && params.token) {
+                return {
+                    mode: 'admin',
+                    token: params.token,
+                    botToken: params.token,
+                    adminid: params.adminid || ''
+                };
+            }
+            
+            // API 4: Direct referral processing only (returns JSON)
+            if (params.api === 'directref' && params.uid && params.ref && params.token) {
+                return {
+                    mode: 'directref',
+                    uid: params.uid,
+                    ref: params.ref,
+                    token: params.token,
+                    botToken: params.token
+                };
+            }
+            
+            // API 5: Check balance only (returns JSON)
+            if (params.api === 'checkbalance' && params.uid && params.token) {
+                return {
+                    mode: 'checkbalance',
+                    uid: params.uid,
+                    token: params.token,
+                    botToken: params.token
+                };
+            }
+            
+            // API 6: JSON API for bot (no UI, returns JSON only)
+            if (params.api === 'json' && params.uid && params.ref && params.token) {
+                return {
+                    mode: 'json',
+                    uid: params.uid,
+                    ref: params.ref,
+                    token: params.token,
+                    botToken: params.token,
+                    action: params.action || 'addref'
+                };
+            }
+            
+            // Default: Show error
+            return { mode: 'error' };
+        }
+        
+        // =============== STORAGE FUNCTIONS ===============
+        function getBotData(botToken) {
+            const key = `${STORAGE_KEY}_${botToken}`;
+            const stored = localStorage.getItem(key);
+            if (stored) {
+                return JSON.parse(stored);
+            } else {
+                // Initialize new bot data with admin settings
+                return {
+                    users: {},
+                    referrals: {},
+                    settings: {
+                        perRef: 3,
+                        minWd: 10,
+                        maxWd: 100,
+                        dailyLimit: 1,
+                        adminPassword: DEFAULT_ADMIN_PASS,
+                        botName: 'EarnBot',
+                        adminId: '', // Admin Telegram ID
+                        botUsername: ''
+                    },
+                    withdrawals: []
+                };
+            }
+        }
+        
+        function saveBotData(botToken, data) {
+            const key = `${STORAGE_KEY}_${botToken}`;
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+        
+        function resetDailyCounters(botToken) {
+            const today = new Date().toDateString();
+            const lastResetKey = `${STORAGE_KEY}_${botToken}_last_reset`;
+            const lastReset = localStorage.getItem(lastResetKey);
+            
+            if (lastReset !== today) {
+                const data = getBotData(botToken);
+                Object.keys(data.users).forEach(uid => {
+                    data.users[uid].wdToday = 0;
+                });
+                saveBotData(botToken, data);
+                localStorage.setItem(lastResetKey, today);
+            }
+        }
+        
+        // =============== USER FUNCTIONS ===============
+        function getUserData(botToken, userId) {
+            resetDailyCounters(botToken);
+            const data = getBotData(botToken);
+            
+            if (!data.users[userId]) {
+                data.users[userId] = {
+                    balance: 0,
+                    totalEarned: 0,
+                    totalWithdrawn: 0,
+                    wdToday: 0,
+                    refs: 0,
+                    refBy: null,
+                    banned: false,
+                    joinDate: new Date().toISOString(),
+                    lastActive: new Date().toISOString()
+                };
+                saveBotData(botToken, data);
+            } else {
+                data.users[userId].lastActive = new Date().toISOString();
+                saveBotData(botToken, data);
+            }
+            
+            return data.users[userId];
+        }
+        
+        // =============== REFERRAL PROCESSING ===============
+        function processReferral(botToken, userId, referrerId) {
+            console.log(`Processing referral: ${userId} referred by ${referrerId}`);
+            
+            if (userId === referrerId) {
+                return { status: 'failed', message: 'You cannot refer yourself!' };
+            }
+            
+            const data = getBotData(botToken);
+            
+            // Check if already referred
+            if (data.users[userId]?.refBy) {
+                return { 
+                    status: 'failed', 
+                    message: `This user already referred by ${data.users[userId].refBy}`,
+                    code: 'ALREADY_REFERRED'
+                };
+            }
+            
+            const referralKey = `${referrerId}_${userId}`;
+            if (data.referrals[referralKey]) {
+                return { status: 'failed', message: 'Referral already processed!', code: 'DUPLICATE_REFERRAL' };
+            }
+            
+            // Initialize referrer if not exists
+            if (!data.users[referrerId]) {
+                data.users[referrerId] = {
+                    balance: 0,
+                    totalEarned: 0,
+                    totalWithdrawn: 0,
+                    wdToday: 0,
+                    refs: 0,
+                    refBy: null,
+                    banned: false,
+                    joinDate: new Date().toISOString(),
+                    lastActive: new Date().toISOString()
+                };
+            }
+            
+            // Give bonus
+            const bonusAmount = data.settings.perRef || 3;
+            data.users[referrerId].balance += bonusAmount;
+            data.users[referrerId].totalEarned += bonusAmount;
+            data.users[referrerId].refs += 1;
+            
+            // Mark user as referred
+            if (!data.users[userId]) {
+                data.users[userId] = {
+                    balance: 0,
+                    totalEarned: 0,
+                    totalWithdrawn: 0,
+                    wdToday: 0,
+                    refs: 0,
+                    refBy: referrerId,
+                    banned: false,
+                    joinDate: new Date().toISOString(),
+                    lastActive: new Date().toISOString()
+                };
+            } else {
+                data.users[userId].refBy = referrerId;
+            }
+            
+            data.referrals[referralKey] = {
+                date: new Date().toISOString(),
+                amount: bonusAmount
+            };
+            
+            saveBotData(botToken, data);
+            
+            // Send Telegram notifications
+            const adminId = data.settings.adminId;
+            if (adminId && adminId !== '') {
+                sendTelegramAlert(botToken, adminId,
+                    `🆕 New Referral!\n\nReferrer: ${referrerId}\nNew User: ${userId}\nBonus: ₹${bonusAmount}`
+                );
+            }
+            
+            // Send notification to referrer
+            sendTelegramAlert(botToken, referrerId,
+                `🎉 Referral Bonus!\n\nNew User: ${userId}\nBonus: ₹${bonusAmount}\nYour Balance: ₹${data.users[referrerId].balance}`
+            );
+            
+            console.log(`Referral processed successfully. Bonus: ₹${bonusAmount}`);
+            
+            return { 
+                status: 'success', 
+                message: `Money ₹${bonusAmount} sent to ${referrerId}`,
+                code: 'REFERRAL_SUCCESS',
+                amount: bonusAmount,
+                referrer_id: referrerId,
+                user_id: userId
+            };
+        }
+        
+        // =============== TELEGRAM FUNCTIONS ===============
+        function sendTelegramAlert(botToken, chatId, message) {
+            if (!botToken || !chatId || chatId === '') {
+                console.log(`Cannot send Telegram alert: botToken=${botToken}, chatId=${chatId}`);
+                return;
+            }
+            
+            const encodedMsg = encodeURIComponent(message);
+            const url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodedMsg}`;
+            
+            console.log(`Sending Telegram alert to ${chatId}: ${message.substring(0, 50)}...`);
+            
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        console.log(`Telegram API error: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.ok) {
+                        console.log('Telegram alert sent successfully');
+                    } else {
+                        console.log('Telegram alert failed:', data.description);
+                    }
+                })
+                .catch(err => console.log('Telegram alert network error:', err));
+        }
+        
+        // =============== FIXED: GENERATE TELEGRAM DEEP LINK ===============
+        function generateTelegramDeepLink(userId, botToken) {
+            const data = getBotData(botToken);
+            let botUsername = data.settings.botUsername || '';
+            
+            // Clean bot username
+            if (botUsername) {
+                // Remove @ if present
+                botUsername = botUsername.replace('@', '').trim();
+                
+                // Remove any protocol or domain
+                botUsername = botUsername.replace(/^(https?:\/\/)?(t\.me\/)?/, '');
+                
+                // Remove any trailing slashes or query parameters
+                botUsername = botUsername.split('/')[0].split('?')[0];
+                
+                if (botUsername) {
+                    return `https://t.me/${botUsername}?start=${userId}`;
+                }
+            }
+            
+            // Fallback to generic format
+            return `https://t.me/bot?start=${userId}`;
+        }
+        
+        // =============== UI FUNCTIONS ===============
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `<span>${type === 'success' ? '✅' : '❌'}</span> ${message}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+        
+        function showReferralMessage(status, message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `ref-message ${status}`;
+            messageDiv.innerHTML = `
+                <div style="font-size: 48px; margin-bottom: 20px;">
+                    ${status === 'success' ? '✅' : '❌'}
+                </div>
+                <p style="font-size: 18px; margin-bottom: 10px;">${message}</p>
+                <p style="font-size: 14px; opacity: 0.8;">This message will close in 5 seconds</p>
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.remove();
+                }
+            }, 5000);
+            
+            console.log(JSON.stringify({ status, message }, null, 2));
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        
+        // =============== JSON RESPONSE FUNCTION ===============
+        function returnJsonResponse(responseData) {
+            // Set content type to JSON
+            document.body.innerHTML = '';
+            document.head.innerHTML = '<title>API Response</title>';
+            
+            const response = {
+                ...responseData,
+                timestamp: new Date().toISOString(),
+                version: '1.0'
+            };
+            
+            // Create JSON response
+            const jsonString = JSON.stringify(response, null, 2);
+            
+            // For debugging, also log to console
+            console.log('API Response:', response);
+            
+            // Return JSON in body
+            document.body.style.background = '#f5f5f5';
+            document.body.style.padding = '20px';
+            document.body.style.fontFamily = 'monospace';
+            document.body.innerHTML = `<pre>${jsonString}</pre>`;
+            
+            // Also set headers if possible (for API calls)
+            try {
+                // This sets the content-type for the response
+                const meta = document.createElement('meta');
+                meta.httpEquiv = 'Content-Type';
+                meta.content = 'application/json; charset=utf-8';
+                document.head.appendChild(meta);
+            } catch (e) {
+                console.log('Cannot set content-type:', e);
+            }
+        }
+        
+        // =============== WITHDRAWAL ===============
+        function processWithdraw() {
+            const config = getBotConfig();
+            if (!config.botToken || !config.uid) {
+                showNotification('Error: Invalid configuration', 'error');
+                return;
+            }
+            
+            const amount = parseInt(document.getElementById('withdrawAmount').value);
+            const upiId = document.getElementById('upiId').value.trim();
+            const userId = config.uid;
+            
+            if (!amount || amount <= 0) {
+                showNotification('Enter valid amount', 'error');
+                return;
+            }
+            
+            if (!upiId || upiId === '') {
+                showNotification('Enter UPI ID', 'error');
+                return;
+            }
+            
+            const data = getBotData(config.botToken);
+            const user = data.users[userId];
+            
+            if (!user) {
+                showNotification('User not found', 'error');
+                return;
+            }
+            
+            if (user.banned) {
+                showNotification('Account banned', 'error');
+                return;
+            }
+            
+            const minWd = data.settings.minWd || 10;
+            const maxWd = data.settings.maxWd || 100;
+            const dailyLimit = data.settings.dailyLimit || 1;
+            
+            if (amount < minWd) {
+                showNotification(`Minimum withdrawal: ₹${minWd}`, 'error');
+                return;
+            }
+            
+            if (amount > maxWd) {
+                showNotification(`Maximum withdrawal: ₹${maxWd}`, 'error');
+                return;
+            }
+            
+            if (amount > user.balance) {
+                showNotification('Insufficient balance', 'error');
+                return;
+            }
+            
+            if (user.wdToday >= dailyLimit) {
+                showNotification('Daily withdrawal limit reached', 'error');
+                return;
+            }
+            
+            // Process withdrawal
+            user.balance -= amount;
+            user.totalWithdrawn += amount;
+            user.wdToday += 1;
+            
+            const withdrawal = {
+                id: Date.now(),
+                userId: userId,
+                amount: amount,
+                upiId: upiId,
+                status: 'pending',
+                date: new Date().toISOString()
+            };
+            
+            data.withdrawals.push(withdrawal);
+            saveBotData(config.botToken, data);
+            
+            // Send Telegram notifications
+            const adminId = data.settings.adminId;
+            
+            // Send to admin
+            if (adminId && adminId !== '') {
+                sendTelegramAlert(config.botToken, adminId,
+                    `💰 Withdrawal Request!\n\n👤 User: ${userId}\n💸 Amount: ₹${amount}\n📱 UPI: ${upiId}\n🆔 ID: ${withdrawal.id}\n⏰ Date: ${new Date().toLocaleString()}`
+                );
+            }
+            
+            // Send to user
+            sendTelegramAlert(config.botToken, userId,
+                `✅ Withdrawal Submitted!\n\n💸 Amount: ₹${amount}\n📱 UPI: ${upiId}\n🆔 ID: ${withdrawal.id}\n📊 Status: Pending\n⏰ Date: ${new Date().toLocaleString()}`
+            );
+            
+            showNotification('✅ Withdrawal request submitted!', 'success');
+            closeModal('withdrawModal');
+            
+            // Clear form
+            document.getElementById('withdrawAmount').value = '';
+            document.getElementById('upiId').value = '';
+            
+            // Refresh display
+            renderApp();
+        }
+        
+        // =============== ADMIN PANEL FUNCTIONS ===============
+        let currentAdminToken = '';
+        
+        function renderAdminLogin() {
+            document.getElementById('app').innerHTML = `
+                <div class="card">
+                    <div class="header">
+                        <h1>🔐 Admin Login</h1>
+                        <div class="user-id">Bot: ${getBotConfig().botToken.substring(0, 15)}...</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="password" id="adminPasswordInput" placeholder="Enter Admin Password">
+                        <button class="btn btn-primary" onclick="adminLogin()">Login</button>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                        <p style="font-size: 12px; color: #666; margin-bottom: 10px;">
+                            💡 Default password: <code>admin123</code><br>
+                            Change it in settings after login
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function adminLogin() {
+            const password = document.getElementById('adminPasswordInput').value;
+            const config = getBotConfig();
+            const data = getBotData(config.botToken);
+            
+            if (password === data.settings.adminPassword) {
+                currentAdminToken = config.botToken;
+                renderAdminPanel();
+            } else {
+                showNotification('Wrong password!', 'error');
+            }
+        }
+        
+        // =============== USER APP FUNCTIONS ===============
+        function renderUserApp(config) {
+            const data = getBotData(config.botToken);
+            const user = getUserData(config.botToken, config.uid);
+            
+            // Process referral if exists (for addref mode)
+            if (config.mode === 'addref' && config.ref) {
+                const result = processReferral(config.botToken, config.uid, config.ref);
+                showReferralMessage(result.status, result.message);
+            }
+            
+            if (user.banned) {
+                document.getElementById('app').innerHTML = `
+                    <div class="card">
+                        <div class="header">
+                            <h1>🚫 Account Banned</h1>
+                        </div>
+                        <div style="text-align: center; padding: 40px;">
+                            <div style="font-size: 48px; margin-bottom: 20px;">🔒</div>
+                            <p>Your account has been suspended by admin.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Generate Telegram deep link - FIXED
+            const telegramDeepLink = generateTelegramDeepLink(config.uid, config.botToken);
+            
+            document.getElementById('app').innerHTML = `
+                <div class="card">
+                    <div class="header">
+                        <h1>💰 ${data.settings.botName || 'EarnBot'}</h1>
+                        <div class="user-id">ID: ${config.uid}</div>
+                        ${user.refBy ? `<div style="margin-top: 5px; font-size: 12px; color: #666;">👤 Referred by: ${user.refBy}</div>` : ''}
+                    </div>
+                    
+                    <div class="balance-card">
+                        <div class="balance-label">Available Balance</div>
+                        <div class="balance-amount">₹${user.balance}</div>
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-value">${user.refs}</div>
+                                <div class="stat-label">Referrals</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value">₹${user.totalEarned}</div>
+                                <div class="stat-label">Earned</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value">₹${user.totalWithdrawn}</div>
+                                <div class="stat-label">Withdrawn</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="openModal('withdrawModal')">
+                        💸 Withdraw Money
+                    </button>
+                    <p style="text-align: center; margin-top: 10px; font-size: 12px; color: #666;">
+                        Min: ₹${data.settings.minWd || 10} • Max: ₹${data.settings.maxWd || 100} • Daily: ${data.settings.dailyLimit || 1}
+                    </p>
+                </div>
+                
+                <div class="card">
+                    <div class="referral-section">
+                        <div class="referral-title">
+                            <span class="telegram-icon">✈️</span> Invite Friends & Earn ₹${data.settings.perRef || 3}
+                        </div>
+                        
+                        <div class="referral-note">
+                            ⚠️ Each person can join only once
+                        </div>
+                        
+                        <div class="referral-link-box">
+                            <div style="color: #0088cc; font-weight: bold; margin-bottom: 5px;">
+                                <span class="telegram-icon">✈️</span> Your Telegram Link
+                            </div>
+                            ${telegramDeepLink}
+                        </div>
+                        
+                        <button class="telegram-btn" onclick="window.open('${telegramDeepLink}', '_blank')">
+                            <span class="telegram-icon">📤</span> Open in Telegram
+                        </button>
+                        
+                        <button class="copy-btn" onclick="copyToClipboard('${telegramDeepLink}')">
+                            📋 Copy Link
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="security-badge">
+                    🔒 Secure • 💰 ₹${data.settings.perRef || 3}/referral • ✈️ Share link to earn
+                </div>
+            `;
+        }
+        
+        function renderDirectRef(config) {
+            const result = processReferral(config.botToken, config.uid, config.ref);
+            
+            document.getElementById('app').innerHTML = `
+                <div class="card">
+                    <div class="header">
+                        <h1>${result.status === 'success' ? '✅ Success' : '❌ Failed'}</h1>
+                    </div>
+                    <div style="text-align: center; padding: 40px; font-size: 18px;">
+                        ${result.message}
+                    </div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="btn btn-secondary" onclick="window.close()">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            console.log(JSON.stringify(result, null, 2));
+        }
+        
+        function renderCheckBalance(config) {
+            const user = getUserData(config.botToken, config.uid);
+            
+            document.getElementById('app').innerHTML = `
+                <div class="card">
+                    <div class="header">
+                        <h1>💰 Balance Check</h1>
+                    </div>
+                    <div style="text-align: center; padding: 40px;">
+                        <div class="balance-amount">₹${user.balance}</div>
+                        <p style="margin-top: 10px;">User ID: ${config.uid}</p>
+                        <p>Total Referrals: ${user.refs}</p>
+                        <p>Total Earned: ₹${user.totalEarned}</p>
+                    </div>
+                </div>
+            `;
+            
+            console.log(JSON.stringify({
+                status: 'success',
+                user_id: config.uid,
+                balance: user.balance,
+                referrals: user.refs,
+                total_earned: user.totalEarned,
+                total_withdrawn: user.totalWithdrawn
+            }, null, 2));
+        }
+        
+        // =============== JSON API FUNCTION ===============
+        function renderJsonApi(config) {
+            let response;
+            
+            if (config.action === 'addref') {
+                // Process referral
+                response = processReferral(config.botToken, config.uid, config.ref);
+            } else if (config.action === 'balance') {
+                // Get balance
+                const user = getUserData(config.botToken, config.uid);
+                response = {
+                    status: 'success',
+                    user_id: config.uid,
+                    balance: user.balance,
+                    referrals: user.refs,
+                    total_earned: user.totalEarned,
+                    total_withdrawn: user.totalWithdrawn
+                };
+            } else if (config.action === 'addbalance') {
+                // Add balance (admin function)
+                const data = getBotData(config.botToken);
+                const amount = parseInt(getUrlParams().amount) || 0;
+                if (amount > 0 && data.users[config.uid]) {
+                    data.users[config.uid].balance += amount;
+                    data.users[config.uid].totalEarned += amount;
+                    saveBotData(config.botToken, data);
+                    response = {
+                        status: 'success',
+                        message: `Added ₹${amount} to user ${config.uid}`,
+                        new_balance: data.users[config.uid].balance
+                    };
+                } else {
+                    response = {
+                        status: 'error',
+                        message: 'Invalid amount or user not found'
+                    };
+                }
+            } else {
+                response = {
+                    status: 'error',
+                    message: 'Invalid action'
+                };
+            }
+            
+            returnJsonResponse(response);
+        }
+        
+        // =============== HELPER FUNCTIONS ===============
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text)
+                .then(() => showNotification('✅ Copied to clipboard!', 'success'))
+                .catch(() => {
+                    const textArea = document.createElement('textarea');
+                    textArea.value = text;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    showNotification('✅ Copied!', 'success');
+                });
+        }
+        
+        // =============== MAIN RENDER FUNCTION ===============
+        function renderApp() {
+            const config = getBotConfig();
+            
+            if (config.mode === 'error') {
+                document.getElementById('app').innerHTML = `
+                    <div class="card">
+                        <div class="header">
+                            <h1>💰 Earn & Withdraw</h1>
+                            <p>Open via Telegram bot</p>
+                        </div>
+                        <div style="text-align: center; padding: 30px;">
+                            <div style="font-size: 48px; margin-bottom: 20px;">🤖</div>
+                            <p>Use Telegram bot to access this system</p>
+                            <p style="font-size: 14px; color: #666; margin-top: 20px;">
+                                Contact bot owner for access
+                            </p>
+                        </div>
+                    </div>
+                `;
+            } else if (config.mode === 'user') {
+                renderUserApp(config);
+            } else if (config.mode === 'addref') {
+                renderUserApp(config);
+            } else if (config.mode === 'directref') {
+                renderDirectRef(config);
+            } else if (config.mode === 'checkbalance') {
+                renderCheckBalance(config);
+            } else if (config.mode === 'json') {
+                renderJsonApi(config);
+            } else if (config.mode === 'admin') {
+                renderAdminLogin();
+            }
+            
+            document.getElementById('loading').style.display = 'none';
+        }
+        
+        // =============== INITIALIZE ===============
+        window.onload = function() {
+            setTimeout(() => {
+                renderApp();
+            }, 500);
+        };
+    </script>
+</body>
+  </html>
